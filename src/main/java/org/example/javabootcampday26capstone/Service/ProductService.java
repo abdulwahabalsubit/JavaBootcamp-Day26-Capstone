@@ -31,9 +31,10 @@ public class ProductService {
 
         boolean productExists = false;
         for (Category category : categoryService.getCategories()) {
-            if (category.getId().equalsIgnoreCase(product.getCategoryId()))
+            if (category.getId().equalsIgnoreCase(product.getCategoryId())) {
                 productExists = true;
-            break;
+                break;
+            }
         }
         if (!productExists) {
             return "category not found";
@@ -57,6 +58,26 @@ public class ProductService {
             }
         }
         return false;
+    }
+
+    public ArrayList<Product> getProductsByCategory(String categoryId) {
+        ArrayList<Product> result = new ArrayList<>();
+        for (Product product : products) {
+            if (product.getCategoryId().equalsIgnoreCase(categoryId)) {
+                result.add(product);
+            }
+        }
+        return result;
+    }
+
+    public ArrayList<Product> getProductsByMaxPrice(double maxPrice) {
+        ArrayList<Product> result = new ArrayList<>();
+        for (Product product : products) {
+            if (product.getPrice() <= maxPrice) {
+                result.add(product);
+            }
+        }
+        return result;
     }
 
 }

@@ -69,4 +69,16 @@ public class UserController {
         }
         return ResponseEntity.status(400).body(new ApiResponse(result));
     }
+    @PutMapping("/add-balance/{id}/{amount}")
+    public ResponseEntity<?> addBalance(@PathVariable String id, @PathVariable double amount) {
+        if (amount < 1) {
+            return ResponseEntity.status(400).body(new ApiResponse("amount must be positive"));
+        }
+        boolean isAdded = userService.addBalance(id, amount);
+        if (isAdded) {
+            return ResponseEntity.status(200).body(new ApiResponse("balance added successfully"));
+        }
+        return ResponseEntity.status(400).body(new ApiResponse("user not found"));
+    }
+
 }

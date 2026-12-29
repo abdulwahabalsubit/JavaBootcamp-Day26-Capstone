@@ -33,8 +33,8 @@ public class ProductController {
             return ResponseEntity.status(400).body(message);
         }
 
-       boolean isAdd =  productService.addProduct(product);
-        if(isAdd)
+        boolean isAdd = productService.addProduct(product);
+        if (isAdd)
             return ResponseEntity.status(200).body(new ApiResponse("product added successfully"));
         else
             return ResponseEntity.status(400).body(new ApiResponse("category not found"));
@@ -61,6 +61,24 @@ public class ProductController {
         if (isDeleted)
             return ResponseEntity.status(200).body(new ApiResponse("product deleted successfully"));
         return ResponseEntity.status(400).body(new ApiResponse("product not found"));
+    }
+
+    @GetMapping("/get-by-category/{categoryid}")
+    public ResponseEntity<?> getProductsByCategory(@PathVariable String categoryid) {
+        ArrayList<Product> result = productService.getProductsByCategory(categoryid);
+        if (!result.isEmpty()) {
+            return ResponseEntity.status(200).body(result);
+        }
+        return ResponseEntity.status(400).body(new ApiResponse("no products found for this category"));
+    }
+
+    @GetMapping("/get-by-max-price/{maxprice}")
+    public ResponseEntity<?> getProductsByMaxPrice(@PathVariable double maxprice) {
+        ArrayList<Product> result = productService.getProductsByMaxPrice(maxprice);
+        if (!result.isEmpty()) {
+            return ResponseEntity.status(200).body(result);
+        }
+        return ResponseEntity.status(400).body(new ApiResponse("no products found under this price"));
     }
 
 

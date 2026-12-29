@@ -173,12 +173,14 @@ public class MerchantStockService {
         if (productAndMerchant.equals("exist") && merchantStockExist.getStock() > 0 && merchantStockExist.getMerchantId().equalsIgnoreCase(merchantId)) {
             for (MerchantStock merchantStock : merchantStocks) {
                 if (merchantStock.getProductId().equalsIgnoreCase(productId) && merchantStock.getMerchantId().equalsIgnoreCase(merchantId)) {
-
                     merchantStock.setStock(merchantStock.getStock() - 1);
                     merchantStock.setUserId(userId);
                     merchantStocksCart.add(merchantStock);
-
-
+                }
+            }
+            for(User user: userService.getUsers()){
+                if(user.getId().equalsIgnoreCase(userId)){
+                    user.setBalance(user.getBalance()-1);
                 }
             }
         }

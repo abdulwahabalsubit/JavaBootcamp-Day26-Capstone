@@ -61,6 +61,7 @@ public class UserController {
             return ResponseEntity.status(200).body(new ApiResponse("user deleted successfully"));
         return ResponseEntity.status(400).body(new ApiResponse("user not found"));
     }
+
     @PutMapping("/buy/{userid}/{productid}/{merchantid}")
     public ResponseEntity<?> buyProduct(@PathVariable String userid, @PathVariable String productid, @PathVariable String merchantid) {
         String result = merchantStockService.bayProductFromUserDirectly(userid, productid, merchantid);
@@ -69,13 +70,13 @@ public class UserController {
         }
         return ResponseEntity.status(400).body(new ApiResponse(result));
     }
+
     @PutMapping("/add-balance/{id}/{amount}")
     public ResponseEntity<?> addBalance(@PathVariable String id, @PathVariable double amount) {
-        if (amount < 1) {
-            return ResponseEntity.status(400).body(new ApiResponse("amount must be positive"));
-        }
-        boolean isAdded = userService.addBalance(id, amount);
-        if (isAdded) {
+        String result = userService.addBalance(id, amount);
+        if (result.equals("fail")) {
+            return ResponseEntity.status(400).body(new ApiResponse("the amount should by grater than zero(0)"));
+        } else if (result.equals("updated")) {
             return ResponseEntity.status(200).body(new ApiResponse("balance added successfully"));
         }
         return ResponseEntity.status(400).body(new ApiResponse("user not found"));

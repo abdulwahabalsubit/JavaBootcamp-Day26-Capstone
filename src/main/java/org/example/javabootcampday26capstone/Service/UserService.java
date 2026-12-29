@@ -38,14 +38,18 @@ public class UserService {
         }
         return false;
     }
-    public boolean addBalance(String userId, double amount) {
+
+    public String addBalance(String userId, double amount) {
+        if (amount <= 0) {
+            return "fail";
+        }
         for (User user : users) {
             if (user.getId().equalsIgnoreCase(userId)) {
                 user.setBalance(user.getBalance() + amount);
-                return true;
+                return "updated";
             }
         }
-        return false;
+        return "false";
     }
 
 }

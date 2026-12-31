@@ -2,14 +2,9 @@ package org.example.javabootcampday26capstone.Service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.javabootcampday26capstone.Model.Category;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 @RequiredArgsConstructor
